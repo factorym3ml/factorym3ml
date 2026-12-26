@@ -240,6 +240,19 @@ def rank_for_level(level: int) -> str:
     return "GUILD APPRENTICE"
 
 
+def pixel_segments(x: int, y: int, width: int, height: int, pct: float, color: str, count: int = 14) -> str:
+    """Render chunky 16-bit segmented pixel blocks inside a bar."""
+    gap = 3
+    seg_w = max(4, (width - (count - 1) * gap) // count)
+    filled = max(1, round((pct / 100.0) * count)) if pct > 0 else 0
+    blocks = []
+    for i in range(count):
+        bx = x + i * (seg_w + gap)
+        opacity = "1" if i < filled else "0.18"
+        blocks.append(f'<rect x="{bx}" y="{y}" width="{seg_w}" height="{height}" rx="1" fill="{color}" fill-opacity="{opacity}" />')
+    return "\n    ".join(blocks)
+
+
 def build_rpg_stats_svg(stats: dict) -> str:
     xp = (
         stats["total_contribs"] * 25
@@ -254,13 +267,11 @@ def build_rpg_stats_svg(stats: dict) -> str:
     xp_pct = max(8, min(100, round((xp_into_level / xp_per_level) * 100)))
     rank_title = rank_for_level(level)
 
-    # RPG attributes scaled 55..99
     str_val = min(99, 62 + stats["total_contribs"] // 3 + stats["repo_count"] * 3)
     int_val = min(99, 76 + int(stats["years_active"] * 3) + stats["prs_1y"] * 2)
     dex_val = min(99, 78 + stats["longest_streak"] * 2 + stats["repo_count"] * 2)
     cha_val = min(99, 68 + stats["followers"] * 2 + stats["total_stars"] * 4)
 
-    # Top languages from API
     lang_items = sorted(
         stats["languages"].items(), key=lambda kv: kv[1]["size"], reverse=True
     )[:4]
@@ -269,92 +280,90 @@ def build_rpg_stats_svg(stats: dict) -> str:
     lang_rows = []
     for idx, (name, meta) in enumerate(lang_items):
         pct = round((meta["size"] / total_lang_size) * 100, 1)
-        bar_w = max(16, int((pct / 100) * 240))
-        y = 148 + idx * 32
+        y = 172 + idx * 36
         color = html.escape(meta["color"] or "#00f5d4")
         safe_name = html.escape(name)
+        segs = pixel_segments(470, y + 6, 392, 10, pct, color, count=20)
         lang_rows.append(
             f"""
-    <text x="480" y="{y}" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">{safe_name}</text>
-    <text x="856" y="{y}" text-anchor="end" class="mono" font-size="11" fill="#94a3b8">{pct}%</text>
-    <rect x="480" y="{y + 6}" width="376" height="8" rx="2" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
-    <rect x="482" y="{y + 8}" width="{int((bar_w / 240) * 372)}" height="4" rx="1" fill="{color}" />"""
+    <text x="470" y="{y}" class="mono" font-size="13" font-weight="900" fill="#ffffff">{safe_name}</text>
+    <text x="862" y="{y}" text-anchor="end" class="mono" font-size="13" font-weight="900" fill="{color}">{pct}%</text>
+    {segs}"""
         )
 
     if not lang_rows:
         lang_rows.append(
-            '<text x="480" y="170" class="mono" font-size="11" fill="#64748b">No public language telemetry yet.</text>'
+            '<text x="470" y="190" class="mono" font-size="13" font-weight="700" fill="#cbd5e1">No public language telemetry yet.</text>'
         )
 
     def attr_bar(label: str, val: int, y: int, color: str) -> str:
-        w = int((val / 100) * 212)
+        segs = pixel_segments(148, y - 11, 204, 12, float(val), color, count=12)
         return f"""
-    <text x="34" y="{y}" class="mono" font-size="11" font-weight="700" fill="#cbd5e1">{label}</text>
-    <rect x="132" y="{y - 9}" width="216" height="10" rx="2" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
-    <rect x="134" y="{y - 7}" width="{w}" height="6" rx="1" fill="{color}" />
-    <text x="414" y="{y}" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="{color}">{val}/99</text>"""
+    <text x="32" y="{y}" class="mono" font-size="12.5" font-weight="900" fill="#ffffff">{label}</text>
+    {segs}
+    <text x="414" y="{y}" text-anchor="end" class="mono" font-size="13" font-weight="900" fill="{color}">{val}/99</text>"""
 
-    xp_bar_w = max(12, int((xp_pct / 100) * 358))
+    xp_segs = pixel_segments(34, 114, 378, 12, float(xp_pct), "#ffd166", count=18)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" width="100%" role="img" aria-label="RPG Character Sheet and Live GitHub Stats">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="100%" role="img" aria-label="RPG Character Sheet and Live GitHub Stats">
   <defs>
     <linearGradient id="bgStats" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#070b14" />
       <stop offset="100%" stop-color="#0f172a" />
     </linearGradient>
     <style>
-      .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace; }}
+      .mono {{ font-family: "Cascadia Mono", "JetBrains Mono", Consolas, "Courier New", monospace; }}
     </style>
   </defs>
 
-  <rect x="0" y="0" width="900" height="310" rx="8" fill="url(#bgStats)" stroke="#00f5d4" stroke-width="1.8" stroke-opacity="0.7" />
-  <rect x="8" y="8" width="884" height="30" rx="4" fill="#0b132b" stroke="#1e293b" stroke-width="1" />
-  <text x="24" y="28" class="mono" font-size="13" font-weight="700" fill="#00f5d4">⚔️ CHARACTER SHEET &amp; LIVE TELEMETRY</text>
-  <text x="876" y="28" text-anchor="end" class="mono" font-size="10" fill="#64748b">SYNCED: {html.escape(stats["synced_at"])}</text>
+  <rect x="0" y="0" width="900" height="340" rx="8" fill="url(#bgStats)" stroke="#00f5d4" stroke-width="2" />
+  <rect x="8" y="8" width="884" height="34" rx="4" fill="#0b132b" stroke="#334155" stroke-width="1" />
+  <text x="22" y="30" class="mono" font-size="14" font-weight="900" fill="#00f5d4">⚔️ CHARACTER SHEET &amp; LIVE TELEMETRY</text>
+  <text x="876" y="30" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#cbd5e1">SYNCED: {html.escape(stats["synced_at"])}</text>
 
   <!-- Left Panel: RPG Character Stats -->
-  <rect x="16" y="48" width="416" height="246" rx="6" fill="#0b132b" stroke="#ffd166" stroke-width="1.4" stroke-opacity="0.75" />
-  <text x="34" y="72" class="mono" font-size="13" font-weight="900" fill="#ffd166">RANK: {html.escape(rank_title)}</text>
-  <text x="414" y="72" text-anchor="end" class="mono" font-size="13" font-weight="900" fill="#00f5d4">LVL {level}</text>
+  <rect x="14" y="52" width="420" height="274" rx="6" fill="#0b132b" stroke="#ffd166" stroke-width="2" />
+  <text x="32" y="78" class="mono" font-size="15" font-weight="900" fill="#ffd166">RANK: {html.escape(rank_title)}</text>
+  <text x="414" y="78" text-anchor="end" class="mono" font-size="16" font-weight="900" fill="#00f5d4">LVL {level}</text>
 
-  <!-- XP Bar -->
-  <text x="34" y="96" class="mono" font-size="10" font-weight="700" fill="#94a3b8">EXPERIENCE (XP)</text>
-  <text x="414" y="96" text-anchor="end" class="mono" font-size="10" font-weight="700" fill="#ffd166">{xp:,} XP ({xp_into_level}/{xp_per_level})</text>
-  <rect x="34" y="103" width="380" height="12" rx="3" fill="#050814" stroke="#334155" stroke-width="1" />
-  <rect x="36" y="105" width="{xp_bar_w}" height="8" rx="2" fill="#ffd166" />
+  <!-- Chunky XP Bar -->
+  <text x="32" y="104" class="mono" font-size="11.5" font-weight="900" fill="#cbd5e1">EXPERIENCE (XP)</text>
+  <text x="414" y="104" text-anchor="end" class="mono" font-size="12" font-weight="900" fill="#ffd166">{xp:,} XP ({xp_into_level}/{xp_per_level})</text>
+  <rect x="30" y="110" width="386" height="20" rx="3" fill="#040712" stroke="#475569" stroke-width="1.2" />
+  {xp_segs}
 
-  <line x1="34" y1="130" x2="414" y2="130" stroke="#1e293b" stroke-width="1" />
-  <text x="34" y="150" class="mono" font-size="11" font-weight="700" fill="#94a3b8">BASE ATTRIBUTES</text>
+  <line x1="32" y1="146" x2="414" y2="146" stroke="#1e293b" stroke-width="1.5" />
+  <text x="32" y="168" class="mono" font-size="12.5" font-weight="900" fill="#38bdf8">BASE ATTRIBUTES</text>
 
-  {attr_bar("STR · CODE", str_val, 176, "#ff4d6d")}
-  {attr_bar("INT · AI/SYS", int_val, 206, "#00f5d4")}
-  {attr_bar("DEX · UI/APP", dex_val, 236, "#38bdf8")}
-  {attr_bar("CHA · GUILD", cha_val, 266, "#ffd166")}
+  {attr_bar("STR · CODE", str_val, 198, "#ff4d6d")}
+  {attr_bar("INT · AI/SYS", int_val, 234, "#00f5d4")}
+  {attr_bar("DEX · UI/APP", dex_val, 270, "#38bdf8")}
+  {attr_bar("CHA · GUILD", cha_val, 306, "#ffd166")}
 
   <!-- Right Panel: Live GitHub Telemetry & Language Mastery -->
-  <rect x="448" y="48" width="436" height="246" rx="6" fill="#0b132b" stroke="#38bdf8" stroke-width="1.4" stroke-opacity="0.75" />
-  <text x="466" y="72" class="mono" font-size="12" font-weight="700" fill="#38bdf8">📊 GITHUB REALM STATS</text>
+  <rect x="448" y="52" width="438" height="274" rx="6" fill="#0b132b" stroke="#38bdf8" stroke-width="2" />
+  <text x="466" y="78" class="mono" font-size="14" font-weight="900" fill="#38bdf8">📊 GITHUB REALM STATS</text>
 
-  <!-- 4 Stat Tiles -->
-  <rect x="466" y="84" width="94" height="44" rx="4" fill="#111c36" stroke="#1e293b" stroke-width="1" />
-  <text x="513" y="103" text-anchor="middle" class="mono" font-size="15" font-weight="900" fill="#ffd166">{stats["total_contribs"]}</text>
-  <text x="513" y="119" text-anchor="middle" class="mono" font-size="9" fill="#94a3b8">CONTRIBS 1Y</text>
+  <!-- 4 Bold Stat Tiles -->
+  <rect x="466" y="90" width="96" height="52" rx="5" fill="#111c36" stroke="#334155" stroke-width="1.2" />
+  <text x="514" y="116" text-anchor="middle" class="mono" font-size="20" font-weight="900" fill="#ffd166">{stats["total_contribs"]}</text>
+  <text x="514" y="134" text-anchor="middle" class="mono" font-size="10.5" font-weight="800" fill="#e2e8f0">CONTRIBS</text>
 
-  <rect x="568" y="84" width="94" height="44" rx="4" fill="#111c36" stroke="#1e293b" stroke-width="1" />
-  <text x="615" y="103" text-anchor="middle" class="mono" font-size="15" font-weight="900" fill="#00f5d4">{stats["repo_count"]}</text>
-  <text x="615" y="119" text-anchor="middle" class="mono" font-size="9" fill="#94a3b8">PUBLIC REPOS</text>
+  <rect x="569" y="90" width="96" height="52" rx="5" fill="#111c36" stroke="#334155" stroke-width="1.2" />
+  <text x="617" y="116" text-anchor="middle" class="mono" font-size="20" font-weight="900" fill="#00f5d4">{stats["repo_count"]}</text>
+  <text x="617" y="134" text-anchor="middle" class="mono" font-size="10.5" font-weight="800" fill="#e2e8f0">REPOS</text>
 
-  <rect x="670" y="84" width="94" height="44" rx="4" fill="#111c36" stroke="#1e293b" stroke-width="1" />
-  <text x="717" y="103" text-anchor="middle" class="mono" font-size="15" font-weight="900" fill="#ff4d6d">{stats["total_stars"]}</text>
-  <text x="717" y="119" text-anchor="middle" class="mono" font-size="9" fill="#94a3b8">STARS</text>
+  <rect x="672" y="90" width="96" height="52" rx="5" fill="#111c36" stroke="#334155" stroke-width="1.2" />
+  <text x="720" y="116" text-anchor="middle" class="mono" font-size="20" font-weight="900" fill="#ff4d6d">{stats["total_stars"]}</text>
+  <text x="720" y="134" text-anchor="middle" class="mono" font-size="10.5" font-weight="800" fill="#e2e8f0">STARS</text>
 
-  <rect x="772" y="84" width="94" height="44" rx="4" fill="#111c36" stroke="#1e293b" stroke-width="1" />
-  <text x="819" y="103" text-anchor="middle" class="mono" font-size="15" font-weight="900" fill="#38bdf8">{stats["followers"]}</text>
-  <text x="819" y="119" text-anchor="middle" class="mono" font-size="9" fill="#94a3b8">FOLLOWERS</text>
+  <rect x="775" y="90" width="95" height="52" rx="5" fill="#111c36" stroke="#334155" stroke-width="1.2" />
+  <text x="822" y="116" text-anchor="middle" class="mono" font-size="20" font-weight="900" fill="#38bdf8">{stats["followers"]}</text>
+  <text x="822" y="134" text-anchor="middle" class="mono" font-size="10.5" font-weight="800" fill="#e2e8f0">FOLLOWERS</text>
 
   {"".join(lang_rows)}
 
-  <text x="480" y="282" class="mono" font-size="10" fill="#64748b">STREAK: {stats["current_streak"]}d (MAX {stats["longest_streak"]}d) · ACTIVE {stats["years_active"]} YRS</text>
+  <text x="470" y="312" class="mono" font-size="11.5" font-weight="800" fill="#cbd5e1">STREAK: {stats["current_streak"]}d (MAX {stats["longest_streak"]}d)  ·  ACTIVE {stats["years_active"]} YRS</text>
 </svg>
 """
 
@@ -366,45 +375,38 @@ def build_daily_quest_svg() -> str:
     speaker, quote_en, quote_ar = DAILY_QUESTS[day_index]
     date_label = now_baghdad.strftime("%Y-%m-%d · BAGHDAD TIME")
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 138" width="100%" role="img" aria-label="Daily RPG Dialogue Box">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 155" width="100%" role="img" aria-label="Daily RPG Dialogue Box">
   <defs>
     <style>
-      .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace; }}
+      .mono {{ font-family: "Cascadia Mono", "JetBrains Mono", Consolas, "Courier New", monospace; }}
       .ar {{ font-family: "Segoe UI", Tahoma, Arial, sans-serif; }}
-      .bob {{ animation: bobAnim 0.9s steps(2, start) infinite; }}
-      @keyframes bobAnim {{ 0% {{ transform: translateY(0); }} 100% {{ transform: translateY(4px); }} }}
+      .bob {{ animation: bobAnim 0.85s steps(2, start) infinite; }}
+      @keyframes bobAnim {{ 0% {{ transform: translateY(0); }} 100% {{ transform: translateY(5px); }} }}
     </style>
   </defs>
 
-  <!-- Classic JRPG Dialogue Frame -->
-  <rect x="0" y="0" width="900" height="138" rx="8" fill="#060b18" stroke="#f8fafc" stroke-width="2.5" />
-  <rect x="6" y="6" width="888" height="126" rx="5" fill="#0b132b" stroke="#38bdf8" stroke-width="1.2" />
+  <rect x="0" y="0" width="900" height="155" rx="8" fill="#040712" stroke="#ffffff" stroke-width="2.5" />
+  <rect x="6" y="6" width="888" height="143" rx="5" fill="#0b132b" stroke="#38bdf8" stroke-width="1.8" />
 
-  <!-- Pixel NPC Portrait -->
-  <g transform="translate(20, 22)">
-    <rect x="0" y="0" width="94" height="94" rx="6" fill="#050814" stroke="#ffd166" stroke-width="1.5" />
-    <!-- Pixel Coffee Mug / Wisdom Flame -->
-    <rect x="30" y="20" width="8" height="12" fill="#00f5d4" opacity="0.8" />
-    <rect x="46" y="14" width="8" height="16" fill="#ffd166" opacity="0.9" />
-    <rect x="24" y="38" width="40" height="34" fill="#38bdf8" />
-    <rect x="28" y="42" width="32" height="26" fill="#0f172a" />
-    <rect x="64" y="44" width="10" height="18" fill="#38bdf8" />
-    <rect x="64" y="48" width="6" height="10" fill="#050814" />
-    <rect x="20" y="72" width="48" height="6" fill="#ffd166" />
+  <g transform="translate(20, 24)">
+    <rect x="0" y="0" width="106" height="106" rx="6" fill="#050814" stroke="#ffd166" stroke-width="2" />
+    <rect x="34" y="22" width="10" height="14" fill="#00f5d4" />
+    <rect x="52" y="16" width="10" height="18" fill="#ffd166" />
+    <rect x="26" y="42" width="46" height="38" fill="#38bdf8" />
+    <rect x="31" y="47" width="36" height="28" fill="#0f172a" />
+    <rect x="72" y="50" width="11" height="20" fill="#38bdf8" />
+    <rect x="72" y="54" width="6" height="12" fill="#050814" />
+    <rect x="22" y="80" width="54" height="7" fill="#ffd166" />
   </g>
 
-  <!-- Speaker & Date -->
-  <text x="134" y="34" class="mono" font-size="13" font-weight="900" fill="#ffd166">💬 {html.escape(speaker.upper())}</text>
-  <text x="872" y="34" text-anchor="end" class="mono" font-size="10" fill="#64748b">{html.escape(date_label)}</text>
+  <text x="146" y="40" class="mono" font-size="15" font-weight="900" fill="#ffd166">💬 {html.escape(speaker.upper())}</text>
+  <text x="872" y="40" text-anchor="end" class="mono" font-size="12" font-weight="800" fill="#cbd5e1">{html.escape(date_label)}</text>
 
-  <!-- English Quote -->
-  <text x="134" y="64" class="mono" font-size="13" font-weight="700" fill="#f8fafc">"{html.escape(quote_en)}"</text>
+  <text x="146" y="76" class="mono" font-size="15" font-weight="800" fill="#ffffff">"{html.escape(quote_en)}"</text>
 
-  <!-- Isolated Arabic Proverb Line -->
-  <text x="848" y="102" text-anchor="start" class="ar" font-size="14" font-weight="700" fill="#00f5d4" direction="rtl">{html.escape(quote_ar)}</text>
+  <text x="844" y="118" text-anchor="start" class="ar" font-size="17" font-weight="700" fill="#00f5d4" direction="rtl">{html.escape(quote_ar)}</text>
 
-  <!-- Blinking JRPG Continue Triangle -->
-  <polygon class="bob" points="864,104 876,104 870,113" fill="#ffd166" />
+  <polygon class="bob" points="862,118 876,118 869,129" fill="#ffd166" />
 </svg>
 """
 

@@ -55,6 +55,14 @@
 
 ---
 
+### 🏆 Unlocked Achievements
+
+<div align="center">
+  <img src="./assets/achievements.svg" alt="Unlocked Achievements and Guild Badges" width="100%" />
+</div>
+
+---
+
 ### 🎒 Inventory & Skill Tree
 
 <div align="center">
