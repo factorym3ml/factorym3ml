@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 265" width="100%" role="img" aria-label="RPG Skill Tree and Equipment Inventory">
+  <defs>
+    <linearGradient id="bgInv" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#070b14" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="265" rx="8" fill="url(#bgInv)" stroke="#334155" stroke-width="2" />
+  <rect x="8" y="8" width="884" height="30" rx="4" fill="#0b132b" stroke="#1e293b" stroke-width="1" />
+  <text x="24" y="28" class="mono" font-size="13" font-weight="700" fill="#ffd166">🎒 INVENTORY &amp; SKILL TREE</text>
+  <text x="876" y="28" text-anchor="end" class="mono" font-size="11" fill="#64748b">SLOTS: 20 / 20 EQUIPPED</text>
+
+  <!-- Column 1: Mobile & Frontend -->
+  <g transform="translate(16, 52)">
+    <rect x="0" y="0" width="206" height="196" rx="6" fill="#0b132b" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="14" y="24" class="mono" font-size="12" font-weight="700" fill="#38bdf8">⚔️ MOBILE &amp; UI</text>
+    <line x1="12" y1="34" x2="194" y2="34" stroke="#1e293b" stroke-width="1" />
+
+    <rect x="14" y="46" width="178" height="24" rx="3" fill="#132242" />
+    <text x="24" y="62" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Kotlin &amp; Compose</text>
+    <text x="182" y="62" text-anchor="end" class="mono" font-size="10" fill="#38bdf8">LV.95</text>
+
+    <rect x="14" y="76" width="178" height="24" rx="3" fill="#132242" />
+    <text x="24" y="92" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Swift / SwiftUI</text>
+    <text x="182" y="92" text-anchor="end" class="mono" font-size="10" fill="#fb923c">LV.85</text>
+
+    <rect x="14" y="106" width="178" height="24" rx="3" fill="#132242" />
+    <text x="24" y="122" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">TypeScript / Next</text>
+    <text x="182" y="122" text-anchor="end" class="mono" font-size="10" fill="#60a5fa">LV.88</text>
+
+    <rect x="14" y="136" width="178" height="24" rx="3" fill="#132242" />
+    <text x="24" y="152" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">HTML5 / CSS3</text>
+    <text x="182" y="152" text-anchor="end" class="mono" font-size="10" fill="#38bdf8">LV.96</text>
+
+    <text x="14" y="182" class="mono" font-size="10" fill="#64748b">+ Jetpack · Maps · CameraX</text>
+  </g>
+
+  <!-- Column 2: AI & Backend -->
+  <g transform="translate(236, 52)">
+    <rect x="0" y="0" width="206" height="196" rx="6" fill="#0b132b" stroke="#00f5d4" stroke-width="1.5" />
+    <text x="14" y="24" class="mono" font-size="12" font-weight="700" fill="#00f5d4">🔮 AI &amp; BACKEND</text>
+    <line x1="12" y1="34" x2="194" y2="34" stroke="#1e293b" stroke-width="1" />
+
+    <rect x="14" y="46" width="178" height="24" rx="3" fill="#0b2836" />
+    <text x="24" y="62" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Python &amp; Agents</text>
+    <text x="182" y="62" text-anchor="end" class="mono" font-size="10" fill="#fde047">LV.92</text>
+
+    <rect x="14" y="76" width="178" height="24" rx="3" fill="#0b2836" />
+    <text x="24" y="92" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Gemini / LLM RAG</text>
+    <text x="182" y="92" text-anchor="end" class="mono" font-size="10" fill="#00f5d4">LV.90</text>
+
+    <rect x="14" y="106" width="178" height="24" rx="3" fill="#0b2836" />
+    <text x="24" y="122" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Supabase / SQL</text>
+    <text x="182" y="122" text-anchor="end" class="mono" font-size="10" fill="#34d399">LV.90</text>
+
+    <rect x="14" y="136" width="178" height="24" rx="3" fill="#0b2836" />
+    <text x="24" y="152" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">PHP / MySQL / Lua</text>
+    <text x="182" y="152" text-anchor="end" class="mono" font-size="10" fill="#a78bfa">LV.86</text>
+
+    <text x="14" y="182" class="mono" font-size="10" fill="#64748b">+ SQLite FTS5 · BM25 · REST</text>
+  </g>
+
+  <!-- Column 3: Design Craft -->
+  <g transform="translate(456, 52)">
+    <rect x="0" y="0" width="206" height="196" rx="6" fill="#0b132b" stroke="#ff4d6d" stroke-width="1.5" />
+    <text x="14" y="24" class="mono" font-size="12" font-weight="700" fill="#ff4d6d">🎨 DESIGN CRAFT</text>
+    <line x1="12" y1="34" x2="194" y2="34" stroke="#1e293b" stroke-width="1" />
+
+    <rect x="14" y="46" width="178" height="24" rx="3" fill="#2a1226" />
+    <text x="24" y="62" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Figma Systems</text>
+    <text x="182" y="62" text-anchor="end" class="mono" font-size="10" fill="#fb7185">LV.95</text>
+
+    <rect x="14" y="76" width="178" height="24" rx="3" fill="#2a1226" />
+    <text x="24" y="92" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Photoshop</text>
+    <text x="182" y="92" text-anchor="end" class="mono" font-size="10" fill="#38bdf8">LV.92</text>
+
+    <rect x="14" y="106" width="178" height="24" rx="3" fill="#2a1226" />
+    <text x="24" y="122" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Illustrator</text>
+    <text x="182" y="122" text-anchor="end" class="mono" font-size="10" fill="#fb923c">LV.90</text>
+
+    <rect x="14" y="136" width="178" height="24" rx="3" fill="#2a1226" />
+    <text x="24" y="152" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Adobe XD &amp; InDesign</text>
+    <text x="182" y="152" text-anchor="end" class="mono" font-size="10" fill="#f472b6">LV.88</text>
+
+    <text x="14" y="182" class="mono" font-size="10" fill="#64748b">+ Brand Identity · Motion</text>
+  </g>
+
+  <!-- Column 4: Tools & Arcade -->
+  <g transform="translate(676, 52)">
+    <rect x="0" y="0" width="208" height="196" rx="6" fill="#0b132b" stroke="#ffd166" stroke-width="1.5" />
+    <text x="14" y="24" class="mono" font-size="12" font-weight="700" fill="#ffd166">🛠️ GEAR &amp; OPS</text>
+    <line x1="12" y1="34" x2="196" y2="34" stroke="#1e293b" stroke-width="1" />
+
+    <rect x="14" y="46" width="180" height="24" rx="3" fill="#29200e" />
+    <text x="24" y="62" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Docker &amp; Actions</text>
+    <text x="184" y="62" text-anchor="end" class="mono" font-size="10" fill="#ffd166">EQUIP</text>
+
+    <rect x="14" y="76" width="180" height="24" rx="3" fill="#29200e" />
+    <text x="24" y="92" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Git &amp; Gradle CI</text>
+    <text x="184" y="92" text-anchor="end" class="mono" font-size="10" fill="#34d399">EQUIP</text>
+
+    <rect x="14" y="106" width="180" height="24" rx="3" fill="#29200e" />
+    <text x="24" y="122" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Apache &amp; Linux</text>
+    <text x="184" y="122" text-anchor="end" class="mono" font-size="10" fill="#fb7185">EQUIP</text>
+
+    <rect x="14" y="136" width="180" height="24" rx="3" fill="#29200e" />
+    <text x="24" y="152" class="mono" font-size="11" font-weight="700" fill="#e2e8f0">Game Dev · Itch.io</text>
+    <text x="184" y="152" text-anchor="end" class="mono" font-size="10" fill="#c084fc">PASSIVE</text>
+
+    <text x="14" y="182" class="mono" font-size="10" fill="#64748b">+ Steam · Antigravity SDK</text>
+  </g>
+</svg>

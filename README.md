@@ -1,17 +1,88 @@
-# 💫 About Me:
-- 💼 Working as a Front-End and Back-End Developer.<br>- 🌱 Currently learning [specific technology, e.g., Next.js, Docker].<br>- 🚀 I love solving complex problems and bringing ideas to life through code.<br>-⚡ Fun fact I'm a human.
+<div align="center">
 
+<!-- HERO BANNER -->
+<img src="./assets/hero-banner.svg" alt="Moamal Albaghdady — Retro RPG Developer Profile" width="100%" />
 
-## 🌐 Socials:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/Factorym3ml) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/https://www.linkedin.com/in/moamal-albaghdady-0104672b4/) [![X](https://img.shields.io/badge/X-black.svg?logo=X&logoColor=white)](https://x.com/Factorym3ml) 
+<br/><br/>
 
-# 💻 Tech Stack:
-![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white) ![Adobe](https://img.shields.io/badge/adobe-%23FF0000.svg?style=for-the-badge&logo=adobe&logoColor=white) ![Adobe Illustrator](https://img.shields.io/badge/adobe%20illustrator-%23FF9A00.svg?style=for-the-badge&logo=adobe%20illustrator&logoColor=white) ![Adobe Photoshop](https://img.shields.io/badge/adobe%20photoshop-%2331A8FF.svg?style=for-the-badge&logo=adobe%20photoshop&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![Adobe InDesign](https://img.shields.io/badge/Adobe%20InDesign-49021F?style=for-the-badge&logo=adobeindesign&logoColor=FF3366) ![Adobe XD](https://img.shields.io/badge/Adobe%20XD-470137?style=for-the-badge&logo=Adobe%20XD&logoColor=#FF61F6) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![Apache](https://img.shields.io/badge/apache-%23D42029.svg?style=for-the-badge&logo=apache&logoColor=white) ![Lua](https://img.shields.io/badge/lua-%232C2D72.svg?style=for-the-badge&logo=lua&logoColor=white) ![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=for-the-badge&logo=markdown&logoColor=white) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white) ![Steam](https://img.shields.io/badge/steam-%23000000.svg?style=for-the-badge&logo=steam&logoColor=white) ![Itch.io](https://img.shields.io/badge/Itch-%23FF0B34.svg?style=for-the-badge&logo=Itch.io&logoColor=white) ![nVIDIA](https://img.shields.io/badge/nVIDIA-%2376B900.svg?style=for-the-badge&logo=nVIDIA&logoColor=white)
+<!-- GUILD PORTALS & PLAYER COUNTER -->
+<a href="https://www.linkedin.com/in/moamal-albaghdady-0104672b4/">
+  <img src="https://img.shields.io/badge/LINKEDIN-GUILD_PROFILE-00f5d4?style=for-the-badge&logo=linkedin&logoColor=070b14&labelColor=0b132b" alt="LinkedIn" />
+</a>
+<a href="https://x.com/Factorym3ml">
+  <img src="https://img.shields.io/badge/X_TWITTER-@Factorym3ml-ffd166?style=for-the-badge&logo=x&logoColor=ffd166&labelColor=0b132b" alt="X" />
+</a>
+<a href="https://instagram.com/Factorym3ml">
+  <img src="https://img.shields.io/badge/INSTAGRAM-@Factorym3ml-ff4d6d?style=for-the-badge&logo=instagram&logoColor=ff4d6d&labelColor=0b132b" alt="Instagram" />
+</a>
+<img src="https://komarev.com/ghpvc/?username=factorym3ml&color=38bdf8&style=for-the-badge&label=PLAYERS+VISITED&labelColor=0b132b" alt="Profile Views" />
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=vetical&theme=radical)
+</div>
 
 ---
-[![](https://visitcount.itsvg.in/api?id=factorym3ml&icon=0&color=0)](https://visitcount.itsvg.in)
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+### ⚔️ Character Sheet & Live Telemetry
+
+<div align="center">
+  <img src="./assets/rpg-stats.svg" alt="Character Sheet and Live GitHub Telemetry" width="100%" />
+</div>
+
+---
+
+### 📜 Active Quest Board
+
+<div align="center">
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://github.com/factorym3ml">
+        <img src="./assets/quest-yabah.svg" alt="Main Quest: YABAH Smart Mobility Platform" width="100%" />
+      </a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/factorym3ml/token-saver">
+        <img src="./assets/quest-tokensaver.svg" alt="Side Quest: token-saver Plugin" width="100%" />
+      </a>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://github.com/factorym3ml/RichmondAFC">
+        <img src="./assets/quest-richmond.svg" alt="Rare Relic: RichmondAFC" width="100%" />
+      </a>
+    </td>
+  </tr>
+</table>
+</div>
+
+---
+
+### 🎒 Inventory & Skill Tree
+
+<div align="center">
+  <img src="./assets/skill-tree.svg" alt="Inventory and Skill Tree" width="100%" />
+</div>
+
+---
+
+### 🐍 Contribution Snake Arena
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/factorym3ml/factorym3ml/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/factorym3ml/factorym3ml/output/github-contribution-grid-snake.svg" />
+    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/factorym3ml/factorym3ml/output/github-contribution-grid-snake-dark.svg" width="100%" />
+  </picture>
+</div>
+
+---
+
+### 💬 Daily Guild Oracle
+
+<div align="center">
+  <img src="./assets/daily-quest.svg" alt="Daily Guild Oracle RPG Dialogue Box" width="100%" />
+</div>
+
+---
+
+<div align="center">
+  <sub>🕹️ <b>BAGHDAD, IRAQ</b> · CRAFTED WITH PIXELS, KOTLIN, PYTHON &amp; DESIGN · <b>INSERT COIN TO COLLABORATE</b></sub>
+</div>
