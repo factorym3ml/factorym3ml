@@ -22,12 +22,12 @@
     <rect x="22" y="80" width="54" height="7" fill="#ffd166" />
   </g>
 
-  <text x="146" y="40" class="mono" font-size="15" font-weight="900" fill="#ffd166">💬 RETRO ARCADE LAW #42</text>
-  <text x="872" y="40" text-anchor="end" class="mono" font-size="12" font-weight="800" fill="#cbd5e1">2026-12-27 · BAGHDAD TIME</text>
+  <text x="146" y="40" class="mono" font-size="15" font-weight="900" fill="#ffd166">💬 TIGRIS NIGHT SHIFT</text>
+  <text x="872" y="40" text-anchor="end" class="mono" font-size="12" font-weight="800" fill="#cbd5e1">2026-12-28 · BAGHDAD TIME</text>
 
-  <text x="146" y="76" class="mono" font-size="15" font-weight="800" fill="#ffffff">"Believe. Refactor the boss level before adding new stages."</text>
+  <text x="146" y="76" class="mono" font-size="15" font-weight="800" fill="#ffffff">"Coffee, dark mode, Kotlin &amp; Python — Baghdad builds while the world sleeps."</text>
 
-  <text x="844" y="118" text-anchor="start" class="ar" font-size="17" font-weight="700" fill="#00f5d4" direction="rtl">نظّف الكود قبل لا تبني المرحلة الجاية.</text>
+  <text x="844" y="118" text-anchor="start" class="ar" font-size="17" font-weight="700" fill="#00f5d4" direction="rtl">قهوة وليل بغداد.. وكتابة مستقبل جديد.</text>
 
   <polygon class="bob" points="862,118 876,118 869,129" fill="#ffd166" />
 </svg>
