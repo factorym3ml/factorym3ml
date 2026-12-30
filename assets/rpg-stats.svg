@@ -12,31 +12,31 @@
   <rect x="0" y="0" width="900" height="340" rx="8" fill="url(#bgStats)" stroke="#00f5d4" stroke-width="2" />
   <rect x="8" y="8" width="884" height="34" rx="4" fill="#0b132b" stroke="#334155" stroke-width="1" />
   <text x="22" y="30" class="mono" font-size="14" font-weight="900" fill="#00f5d4">⚔️ CHARACTER SHEET &amp; LIVE TELEMETRY</text>
-  <text x="876" y="30" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#cbd5e1">SYNCED: 2026-12-29 06:11 UTC</text>
+  <text x="876" y="30" text-anchor="end" class="mono" font-size="11.5" font-weight="800" fill="#cbd5e1">SYNCED: 2026-12-30 05:16 UTC</text>
 
   <!-- Left Panel: RPG Character Stats -->
   <rect x="14" y="52" width="420" height="274" rx="6" fill="#0b132b" stroke="#ffd166" stroke-width="2" />
   <text x="32" y="78" class="mono" font-size="15" font-weight="900" fill="#ffd166">RANK: PIXEL ARCHITECT</text>
-  <text x="414" y="78" text-anchor="end" class="mono" font-size="16" font-weight="900" fill="#00f5d4">LVL 20</text>
+  <text x="414" y="78" text-anchor="end" class="mono" font-size="16" font-weight="900" fill="#00f5d4">LVL 24</text>
 
   <!-- Chunky XP Bar -->
   <text x="32" y="104" class="mono" font-size="11.5" font-weight="900" fill="#cbd5e1">EXPERIENCE (XP)</text>
-  <text x="414" y="104" text-anchor="end" class="mono" font-size="12" font-weight="900" fill="#ffd166">4,940 XP (190/250)</text>
+  <text x="414" y="104" text-anchor="end" class="mono" font-size="12" font-weight="900" fill="#ffd166">5,815 XP (65/250)</text>
   <rect x="30" y="110" width="386" height="20" rx="3" fill="#040712" stroke="#475569" stroke-width="1.2" />
   <rect x="34" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
     <rect x="55" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
     <rect x="76" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
     <rect x="97" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
     <rect x="118" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
-    <rect x="139" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
-    <rect x="160" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
-    <rect x="181" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
-    <rect x="202" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
-    <rect x="223" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
-    <rect x="244" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
-    <rect x="265" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
-    <rect x="286" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
-    <rect x="307" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="1" />
+    <rect x="139" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="0.18" />
+    <rect x="160" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="0.18" />
+    <rect x="181" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="0.18" />
+    <rect x="202" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="0.18" />
+    <rect x="223" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="0.18" />
+    <rect x="244" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="0.18" />
+    <rect x="265" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="0.18" />
+    <rect x="286" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="0.18" />
+    <rect x="307" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="0.18" />
     <rect x="328" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="0.18" />
     <rect x="349" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="0.18" />
     <rect x="370" y="114" width="18" height="12" rx="1" fill="#ffd166" fill-opacity="0.18" />
@@ -112,7 +112,7 @@
 
   <!-- 4 Bold Stat Tiles -->
   <rect x="466" y="90" width="96" height="52" rx="5" fill="#111c36" stroke="#334155" stroke-width="1.2" />
-  <text x="514" y="116" text-anchor="middle" class="mono" font-size="20" font-weight="900" fill="#ffd166">107</text>
+  <text x="514" y="116" text-anchor="middle" class="mono" font-size="20" font-weight="900" fill="#ffd166">142</text>
   <text x="514" y="134" text-anchor="middle" class="mono" font-size="10.5" font-weight="800" fill="#e2e8f0">CONTRIBS</text>
 
   <rect x="569" y="90" width="96" height="52" rx="5" fill="#111c36" stroke="#334155" stroke-width="1.2" />
@@ -217,5 +217,5 @@
     <rect x="812" y="286" width="16" height="10" rx="1" fill="#C1F12E" fill-opacity="0.18" />
     <rect x="831" y="286" width="16" height="10" rx="1" fill="#C1F12E" fill-opacity="0.18" />
 
-  <text x="470" y="312" class="mono" font-size="11.5" font-weight="800" fill="#cbd5e1">STREAK: 11d (MAX 11d)  ·  ACTIVE 4.9 YRS</text>
+  <text x="470" y="312" class="mono" font-size="11.5" font-weight="800" fill="#cbd5e1">STREAK: 13d (MAX 13d)  ·  ACTIVE 4.9 YRS</text>
 </svg>
